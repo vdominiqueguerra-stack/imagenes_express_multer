@@ -31,7 +31,23 @@ const createBook = async (req, res) => {
     }
 }
 
-const getAllBooks = () => { }
+const getAllBooks = async (req, res) => {
+    try {
+        const result = await Book.findAll()    //Book.findAll(): va a buscar todos los libros de la tabla.
+
+        res.json({
+            ok: true,
+            data: result,
+        })
+
+    } catch (error) {
+        res.status(400).json({
+            ok: false,
+            message: error.message
+        })
+    }
+}
+
 
 const updateBook = async (req, res) => {
     const { id } = req.params
@@ -68,7 +84,35 @@ const updateBook = async (req, res) => {
 
 }
 
-const deleteBook = () => { }
+
+const deleteBook = async (req, res) => {
+    const { id } = req.params
+
+    try {
+        const result = await Book.findOne({
+            where: {
+                id
+            }
+        })
+
+        if (!result) throw new Error("El libro no existe")
+
+        await result.destroy()
+
+        res.json({
+            ok: true,
+            message: "Libro eliminado correctamente"
+        })
+
+    } catch (error) {
+        res.status(404).json({
+            ok: false,
+            message: error.message
+        })
+    }
+}
+
+
 
 module.exports = {
     createBook,
