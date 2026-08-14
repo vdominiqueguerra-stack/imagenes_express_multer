@@ -113,10 +113,30 @@ const deleteBook = async (req, res) => {
 }
 
 
-
 module.exports = {
     createBook,
     getAllBooks,
     updateBook,
     deleteBook
+}
+
+
+const uploadBookCover = async (req, res) => {
+    try {
+        if (req.file) throw new Error("No se envió ninguna imagen")
+
+        res.json({
+            ok: true,
+            message: "Imagen subida correctamente",
+            data: {
+                filename: req.file.filename,
+            }
+        })
+
+    } catch (error) {
+        res.status(400).json({
+            ok: false,
+            message: error.message
+        })
+    }
 }

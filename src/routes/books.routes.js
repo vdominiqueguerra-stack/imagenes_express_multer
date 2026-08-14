@@ -8,12 +8,13 @@ const {
 
 const route = Router()
 
-route.post("/", createBook) // api/v1/books/
-route.delete("/:id", deleteBook) // api/v1/books/:id
-route.get("/", getAllBooks) // api/v1/books/
-route.put("/:id", updateBook) // api/v1/books/:id
+route.post("/", createBook) 
+route.delete("/:id", deleteBook) 
+route.get("/", getAllBooks) 
+route.put("/:id", updateBook) 
 
 
 module.exports = {
     bookRoutes: route
 }
+
